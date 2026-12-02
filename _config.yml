@@ -1,0 +1,5 @@
+# Nastavení pro GitHub Pages (Jekyll). Web je čisté HTML, Jekyll jen kopíruje soubory.
+# Tyto soubory se na web NEZVEŘEJNÍ:
+exclude:
+  - README.md
+  - apps-script/
