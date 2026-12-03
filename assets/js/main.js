@@ -1,12 +1,10 @@
 /* ==========================================================================
    Elektroinstalace JD – drobné interakce
-   Mobilní menu, animace při scrollu, předvyplnění služby ve formuláři, lightbox.
+   Mobilní menu, předvyplnění služby ve formuláři, lightbox.
    Web funguje i bez JS (menu jako odkazy, fotky se otevřou samostatně).
    ========================================================================== */
 (function () {
   'use strict';
-
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Aktuální rok v patičce ---------- */
   document.querySelectorAll('[data-year]').forEach(function (el) {
@@ -43,22 +41,6 @@
     window.matchMedia('(min-width: 1100px)').addEventListener('change', function (mq) {
       if (mq.matches) setMenu(false);
     });
-  }
-
-  /* ---------- Animace při scrollu ---------- */
-  var reveals = document.querySelectorAll('.reveal');
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    reveals.forEach(function (el) { el.classList.add('is-visible'); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    reveals.forEach(function (el) { io.observe(el); });
   }
 
   /* ---------- Předvyplnění typu služby ve formuláři ---------- */

@@ -142,10 +142,10 @@ function notifyOwner_(d) {
   var html =
     '<div style="font-family:Arial,sans-serif;font-size:15px;color:#23262b">' +
     '<h2 style="margin:0 0 12px">Nová poptávka z webu</h2>' +
-    '<p style="margin:0 0 16px"><a href="' + esc_(telHref) + '" style="display:inline-block;background:#f2b200;color:#23262b;padding:10px 16px;border-radius:999px;font-weight:bold;text-decoration:none">Zavolat ' + esc_(d.telefon) + '</a></p>' +
+    '<p style="margin:0 0 16px"><a href="' + esc_(telHref) + '" style="display:inline-block;background:#f2b200;color:#23262b;padding:10px 16px;border-radius:2px;font-weight:bold;text-decoration:none">Zavolat ' + esc_(d.telefon) + '</a></p>' +
     '<table cellpadding="6" style="border-collapse:collapse">' +
     rows.map(function (r) {
-      return '<tr><td style="color:#4a525c;vertical-align:top;white-space:nowrap"><b>' + esc_(r[0]) + '</b></td>' +
+      return '<tr><td style="color:#50545b;vertical-align:top;white-space:nowrap"><b>' + esc_(r[0]) + '</b></td>' +
         '<td style="white-space:pre-wrap">' + esc_(r[1]) + '</td></tr>';
     }).join('') +
     '</table></div>';
@@ -176,9 +176,9 @@ function confirmToCustomer_(d) {
     '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#23262b;max-width:560px">' +
     '<p>Dobrý den,</p>' +
     '<p>děkuji za poptávku. Ozvu se vám <b>' + esc_(CONFIG.RESPONSE_TIME) + '</b>.</p>' +
-    '<table cellpadding="6" style="border-collapse:collapse;background:#f4f5f7;border-radius:8px;width:100%">' +
+    '<table cellpadding="6" style="border-collapse:collapse;background:#f1ede4;width:100%">' +
     recap.map(function (r) {
-      return '<tr><td style="color:#4a525c;vertical-align:top;white-space:nowrap"><b>' + esc_(r[0]) + '</b></td>' +
+      return '<tr><td style="color:#50545b;vertical-align:top;white-space:nowrap"><b>' + esc_(r[0]) + '</b></td>' +
         '<td style="white-space:pre-wrap">' + esc_(r[1]) + '</td></tr>';
     }).join('') +
     '</table>' +
