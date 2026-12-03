@@ -58,7 +58,8 @@
   --radius: 14px;
   --radius-sm: 10px;
   --section-y: clamp(4rem, 3rem + 4vw, 7rem);
-  --header-h: 64px;
+  --header-h: 72px;
+  --logo-h: 44px;            /* výška loga v hlavičce */
   --mobile-bar-h: 68px;
   --shadow: 0 1px 2px rgb(35 38 43 / 6%), 0 8px 24px rgb(35 38 43 / 8%);
 }
@@ -197,30 +198,40 @@ address { font-style: normal; }
   border-bottom: 1px solid var(--c-ink-3);
 }
 .site-header__inner {
-  display: flex; align-items: center; gap: 0.75rem;
+  display: flex; align-items: center; gap: 0.5rem;
   min-height: var(--header-h);
 }
-.logo {
-  display: inline-flex; align-items: center; gap: 0.6rem;
-  text-decoration: none; font-weight: 800; letter-spacing: -0.01em; line-height: 1.1;
-  margin-right: auto; flex: none;
-  min-height: 44px;
-}
-.logo__img { display: block; flex: none; height: 32px; width: auto; aspect-ratio: 5 / 1; } /* logo s textem, poměr 5 : 1 */
-.site-footer .logo__img { height: 44px; }
 
-.header-phone {
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  min-height: 44px; padding-inline: 0.25rem;
-  font-weight: 800; font-size: 0.95rem; text-decoration: none; white-space: nowrap;
+/* Logo s textem (images/logo-text-dark.svg, poměr 5 : 1). Výška loga = velikost kruhu;
+   text v logu má 39 % výšky (44 px → 17 px, 52 px → 20 px). */
+.logo {
+  display: inline-flex; align-items: center; flex: none;
+  margin-right: auto; min-height: 44px; text-decoration: none;
 }
-.header-phone .icon { color: var(--c-accent); }
+.logo__img { display: block; flex: none; width: auto; height: var(--logo-h); aspect-ratio: 5 / 1; }
+.site-footer .logo__img { height: 52px; }
+
+/* Telefon: na mobilu kulaté tlačítko se sluchátkem (číslo je ve spodní liště „Zavolat“
+   a čtečky ho přečtou ze skrytého textu), od 560 px tlačítko i s číslem. */
+.header-phone {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; flex: none;
+  width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--c-ink-3); border-radius: 999px; background: var(--c-ink-2);
+  font-weight: 800; font-size: 1rem; letter-spacing: -0.005em; text-decoration: none; white-space: nowrap;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.header-phone .icon { width: 20px; height: 20px; color: var(--c-accent); }
+.header-phone:hover { border-color: var(--c-accent); }
+.header-phone__label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
 .header-cta { display: none; }
 
 .nav-toggle {
   flex: none;
   display: inline-grid; place-items: center;
-  width: 44px; height: 44px; padding: 0;
+  width: 44px; height: 44px; padding: 0; margin-right: -8px;
   background: transparent; border: 0; border-radius: var(--radius-sm); color: inherit;
   cursor: pointer;
 }
@@ -588,7 +599,6 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 @media (min-width: 480px) {
   .hero__ctas { flex-direction: row; flex-wrap: wrap; }
   .gallery { grid-template-columns: 1fr 1fr; }
-  .logo__img { height: 36px; }
 }
 
 @media (min-width: 640px) {
@@ -600,8 +610,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 
 /* Od 769 px mizí spodní mobilní lišta */
 @media (min-width: 769px) {
-  :root { --header-h: 76px; --gutter: 2rem; }
-  .site-header .logo__img { height: 40px; }
+  :root { --header-h: 80px; --logo-h: 48px; --gutter: 2rem; }
   .site-footer { padding-bottom: 2rem; }
   .mobile-bar { display: none; }
   .cta-band__inner { grid-template-columns: 1fr auto; }
@@ -624,46 +633,48 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 }
 
 
-/* Plné menu v hlavičce až od 1100 px (pod tím hamburger) */
+/* ---------- Hlavička: větší displeje ---------- */
+/* Od 560 px má telefon v hlavičce i číslo */
+@media (min-width: 560px) {
+  .site-header__inner { gap: 0.75rem; }
+  .header-phone { width: auto; padding: 0 1.1rem 0 0.9rem; }
+  .header-phone__label { position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; }
+}
+
+/* Plné menu v hlavičce od 1100 px (pod tím hamburger) */
 @media (min-width: 1100px) {
-  .header-phone { font-size: 1.0625rem; }
+  :root { --header-h: 88px; --logo-h: 52px; }
   .nav-toggle { display: none; }
   .js .site-nav, .no-js .site-nav {
     position: static; inset: auto; padding: 0; background: none; overflow: visible;
     visibility: visible; opacity: 1; order: 0; width: auto;
   }
-  .site-nav__list, .no-js .site-nav__list { flex-direction: row; gap: 1.5rem; }
-  .js .site-nav a, .site-nav a { font-size: 0.975rem; border: 0; min-height: 44px; white-space: nowrap; }
-  .site-nav .nav-extra { display: none; }
-  .site-nav__cta { display: none; }
-  .logo { margin-right: 0; }
   .site-header__inner { gap: 1.25rem; }
-  .site-header__inner .site-nav { margin-left: auto; margin-right: 0.5rem; }
+  .site-header__inner .site-nav { margin-left: auto; }
+  .site-nav__list, .no-js .site-nav__list { flex-direction: row; gap: 1.5rem; }
+  .js .site-nav a, .site-nav a {
+    position: relative; min-height: 44px; padding: 0; border: 0;
+    font-size: 1rem; font-weight: 600; color: rgb(255 255 255 / 85%); white-space: nowrap;
+  }
+  .site-nav a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; border-radius: 2px;
+    background: var(--c-accent); transform: scaleX(0); transform-origin: left; transition: transform 0.2s;
+  }
+  .js .site-nav a:hover, .site-nav a:hover { color: #fff; }
+  .site-nav a:hover::after, .site-nav a:focus-visible::after { transform: scaleX(1); }
+  .site-nav .nav-extra, .site-nav__cta { display: none; }
+  .logo { margin-right: 0; }
   .logo + .header-phone { margin-left: auto; } /* podstránky bez menu */
   .no-js .site-header__inner { flex-wrap: nowrap; }
+  .header-phone { height: 48px; font-size: 1.0625rem; background: transparent; }
 }
-@media (min-width: 1240px) {
-  .header-cta { display: inline-flex; min-height: 44px; padding-block: 0.5rem; white-space: nowrap; }
-}
-@media (min-width: 1360px) {
-  .site-nav .nav-extra { display: list-item; }
+@media (min-width: 1200px) {
+  .header-cta { display: inline-flex; min-height: 48px; padding: 0.7rem 1.35rem; white-space: nowrap; }
 }
 
-/* Velmi úzké telefony: zkrácené číslo a menší logo, ať se vše vejde */
-@media (max-width: 400px) {
-  .site-header__inner { gap: 0.5rem; }
-  .logo { gap: 0.45rem; }
-  .logo__img { height: 28px; }
-  .header-phone { font-size: 0.875rem; padding-inline: 0; }
-  .phone-prefix { display: none; }
-}
-
-/* Nejužší telefony (320–359 px, např. iPhone SE 1. gen.) */
+/* Nejužší telefony (320–359 px) */
 @media (max-width: 359px) {
-  :root { --gutter: 1rem; }
-  .site-header__inner { gap: 0.35rem; }
-  .logo__img { height: 24px; }
-  .header-phone { font-size: 0.8rem; }
+  :root { --gutter: 1rem; --logo-h: 38px; }
 }
 
 @media (min-width: 1200px) {
