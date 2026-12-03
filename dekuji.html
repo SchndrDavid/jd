@@ -21,8 +21,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
@@ -37,7 +37,7 @@
 
   <header class="site-header on-dark">
     <div class="container site-header__inner">
-      <a class="logo" href="/" aria-label="Elektroinstalace JD – úvod"><img class="logo__img" src="/images/logo-text-dark.svg" width="342" height="72" alt=""></a>
+      <a class="logo" href="/" aria-label="Elektroinstalace JD – úvod"><img class="logo__img" src="/images/logo-text-dark.svg" width="360" height="72" alt=""></a>
       <!-- TODO: telefon -->
       <a class="header-phone" href="tel:+420XXXXXXXXX">
         <svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"/></svg>
@@ -48,7 +48,7 @@
   </header>
 
   <main id="obsah">
-    <section class="page-hero">
+    <section class="page-hero on-dark">
       <div class="container">
         <p class="eyebrow">Poptávka odeslána</p>
         <h1>Děkuji, poptávka dorazila</h1>
@@ -56,7 +56,7 @@
         <p>Ozvu se vám zpravidla do 24 hodin. Pokud jste vyplnili e-mail, poslal jsem vám do něj rekapitulaci.</p>
         <div class="btn-row">
           <a class="btn btn--primary btn--lg" href="tel:+420XXXXXXXXX"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Spěchá to? Zavolejte</a>
-          <a class="btn btn--outline btn--lg" href="/">Zpět na úvod</a>
+          <a class="btn btn--ghost btn--lg" href="/">Zpět na úvod</a>
         </div>
       </div>
     </section>
@@ -64,12 +64,12 @@
     <section class="section">
       <div class="container">
         <h2>Co bude následovat</h2>
-        <ol class="steps next-steps">
+        <ol class="steps next-steps on-dark">
           <li class="step"><h3>Projdu vaši poptávku</h3><p>Když budu potřebovat něco upřesnit, zavolám nebo napíšu.</p></li>
           <li class="step"><h3>Domluvíme prohlídku</h3><p>U větších prací se přijedu podívat a dostanete cenu předem.</p></li>
           <li class="step"><h3>Termín realizace</h3><p>Domluvíme termín, který vám vyhovuje.</p></li>
         </ol>
-        <p>Máte fotku problému? Pošlete ji na <a href="mailto:TODO@jdelectro.cz">TODO@jdelectro.cz</a> nebo přes WhatsApp.</p>
+        <p style="margin-top:2rem">Máte fotku problému? Pošlete ji na <a href="mailto:TODO@jdelectro.cz">TODO@jdelectro.cz</a> nebo přes WhatsApp.</p>
         <!-- TODO: URL Instagramu -->
         <a class="btn btn--outline" href="https://www.instagram.com/" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>Moje práce na Instagramu<span class="visually-hidden"> (otevře se v novém okně)</span></a>
       </div>

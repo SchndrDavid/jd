@@ -21,9 +21,9 @@ site.webmanifest              ikony pro Android
 _config.yml                   říká GitHub Pages, ať nezveřejňuje README, apps-script/ a design/
 images/                       logo (SVG): logo.svg = znak v kruhu, logo-text*.svg = znak + název
 assets/css/style.css          všechny styly (barvy a písmo nahoře v :root)
-assets/js/main.js             menu, lightbox, předvyplnění služby
+assets/js/main.js             menu, animace, lightbox, předvyplnění služby
 assets/js/form.js             validace a odeslání formuláře (URL Apps Scriptu nahoře)
-assets/fonts/                 Barlow 400/500 (text) a Barlow Semi Condensed 700 (nadpisy), woff2 s češtinou, licence OFL
+assets/fonts/                 písmo Manrope (woff2, včetně češtiny), licence OFL
 assets/img/                   obrázky (zatím zástupné), og-image.jpg, ikony
 assets/img/realizace/         fotky realizací + před/po
 apps-script/Code.gs           backend formuláře pro Google Apps Script
@@ -60,11 +60,6 @@ se souhlasem zákazníka) a upravte počet hvězdiček a `aria-label`.
 
 **FAQ**: odpovědi doplňte do `<details>` a **stejný text** i do `FAQPage` JSON-LD v `<head>` index.html.
 
-### Vzhled
-Styl „řemeslo a technika“: teplá bílá, grafit, žlutá jen jako akcent (tlačítka, podtržení, čísla, štítky),
-ostré rohy (max 4 px), tenké linky, číslované sekce 01–08, výstražná páska jen střídmě (CTA pruh, formulář).
-Bez barevných přechodů, stínů, záře a animací při scrollu. Nejmenší písmo na webu je 16 px.
-
 ### Barvy
 V `assets/css/style.css` nahoře v `:root`:
 - `--c-ink` – grafit `#23262B` (tmavé plochy, text) – stejný jako v logu
@@ -74,8 +69,8 @@ V `assets/css/style.css` nahoře v `:root`:
 Kontrast: žlutou nepoužívejte jako text na bílém pozadí (nesplní přístupnost). Na tmavém je v pořádku.
 
 ### Fotky
-Zástupné rámečky „FOTO: …“ (výstražná páska) v `assets/img/` nahraďte skutečnými fotkami **se stejnými názvy
-souborů**, pak není třeba sahat do HTML. Na každém rámečku je napsané, co na fotce má být, a cílový rozměr.
+Zástupné obrázky v `assets/img/` nahraďte skutečnými fotkami **se stejnými názvy souborů**, pak není třeba
+sahat do HTML.
 
 | Soubor | Poměr | Šířky (px) |
 |---|---|---|
@@ -105,7 +100,7 @@ Podle návrhu „12 Jeden tah · Odznak“ (zdroj v `design/logo/`, na web se ne
 | `logo-dark.svg` | grafitový kruh, bílý znak, žlutá tečka (Instagram – tmavá, na žluté) |
 | `logo-cerna.svg`, `logo-bila.svg` | jednobarevné verze (černá / bílá) |
 
-Text v logu je převedený na křivky (Barlow Semi Condensed 700), takže logo nepotřebuje žádný font.
+Text v logu je převedený na křivky (písmo Archivo 800), takže logo nepotřebuje žádný font.
 V 16 px je znak z návrhu příliš tenký, proto `favicon.svg` a `favicon-16.png` mají znak o 20 % větší
 a s tučnějším tahem; `favicon-32.png`, `apple-touch-icon.png` a `assets/img/icon-*.png` jsou přesně podle návrhu.
 
