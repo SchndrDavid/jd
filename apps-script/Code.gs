@@ -140,9 +140,9 @@ function notifyOwner_(d) {
   var text = rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n');
   var telHref = 'tel:' + d.telefon.replace(/[^\d+]/g, '');
   var html =
-    '<div style="font-family:Arial,sans-serif;font-size:15px;color:#1c2127">' +
+    '<div style="font-family:Arial,sans-serif;font-size:15px;color:#23262b">' +
     '<h2 style="margin:0 0 12px">Nová poptávka z webu</h2>' +
-    '<p style="margin:0 0 16px"><a href="' + esc_(telHref) + '" style="display:inline-block;background:#ffc21a;color:#1c2127;padding:10px 16px;border-radius:999px;font-weight:bold;text-decoration:none">Zavolat ' + esc_(d.telefon) + '</a></p>' +
+    '<p style="margin:0 0 16px"><a href="' + esc_(telHref) + '" style="display:inline-block;background:#f2b200;color:#23262b;padding:10px 16px;border-radius:999px;font-weight:bold;text-decoration:none">Zavolat ' + esc_(d.telefon) + '</a></p>' +
     '<table cellpadding="6" style="border-collapse:collapse">' +
     rows.map(function (r) {
       return '<tr><td style="color:#4a525c;vertical-align:top;white-space:nowrap"><b>' + esc_(r[0]) + '</b></td>' +
@@ -173,7 +173,7 @@ function confirmToCustomer_(d) {
     'S pozdravem\n' + CONFIG.OWNER_NAME + '\n' + CONFIG.BUSINESS_NAME + '\n' + CONFIG.PHONE + '\n' + CONFIG.WEBSITE;
 
   var html =
-    '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1c2127;max-width:560px">' +
+    '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#23262b;max-width:560px">' +
     '<p>Dobrý den,</p>' +
     '<p>děkuji za poptávku. Ozvu se vám <b>' + esc_(CONFIG.RESPONSE_TIME) + '</b>.</p>' +
     '<table cellpadding="6" style="border-collapse:collapse;background:#f4f5f7;border-radius:8px;width:100%">' +

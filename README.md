@@ -14,10 +14,12 @@ dekuji.html                   poděkování po odeslání formuláře (noindex)
 ochrana-osobnich-udaju.html   zásady ochrany osobních údajů (GDPR) k formuláři
 CNAME                         vlastní doména pro GitHub Pages (jdelectro.cz)
 robots.txt, sitemap.xml       pro vyhledávače
-favicon.svg                   ikona v prohlížeči
+favicon.svg                   ikona v záložce (znak zvětšený a ztučněný pro 16–32 px)
+favicon-16.png, favicon-32.png  PNG ikony pro starší prohlížeče
 apple-touch-icon.png          ikona na plochu iPhonu (180 × 180)
 site.webmanifest              ikony pro Android
-_config.yml                   říká GitHub Pages, ať nezveřejňuje README a apps-script/
+_config.yml                   říká GitHub Pages, ať nezveřejňuje README, apps-script/ a design/
+images/                       logo (SVG): logo.svg = znak v kruhu, logo-text*.svg = znak + název
 assets/css/style.css          všechny styly (barvy a písmo nahoře v :root)
 assets/js/main.js             menu, animace, lightbox, předvyplnění služby
 assets/js/form.js             validace a odeslání formuláře (URL Apps Scriptu nahoře)
@@ -60,8 +62,8 @@ se souhlasem zákazníka) a upravte počet hvězdiček a `aria-label`.
 
 ### Barvy
 V `assets/css/style.css` nahoře v `:root`:
-- `--c-ink` – grafit (tmavé plochy, text)
-- `--c-accent` – žlutá pro tlačítka (text na ní je tmavý `--c-on-accent`)
+- `--c-ink` – grafit `#23262B` (tmavé plochy, text) – stejný jako v logu
+- `--c-accent` – žlutá firmy `#F2B200` pro tlačítka (text na ní je tmavý `--c-on-accent`) – stejná jako v logu
 - `--c-bg-alt` – světle šedé pozadí sekcí
 
 Kontrast: žlutou nepoužívejte jako text na bílém pozadí (nesplní přístupnost). Na tmavém je v pořádku.
@@ -77,7 +79,7 @@ sahat do HTML.
 | `realizace/realizace-N-{600,1200}.webp` | 4:3 | 600, 1200 |
 | `realizace/pred-…`, `realizace/po-…` | 4:3 | 600, 1200 |
 | `mapa-pusobnosti-{600,1200}.webp` | 3:2 | 600, 1200 |
-| `og-image.jpg` (náhled při sdílení) | 1200 × 630 | JPG |
+| `og-image.jpg` (náhled při sdílení, teď s logem) | 1200 × 630 | JPG |
 
 Převod do WebP:
 - **Bez instalace:** https://squoosh.app – nahrát fotku, vpravo zvolit WebP, kvalita 75–80, *Resize* na danou šířku.
@@ -88,8 +90,19 @@ Upravte i popisky (`alt` a `<figcaption>`): co je na fotce a kde (např. „Nov�
 Další realizaci přidáte zkopírováním jednoho `<li>…</li>` v galerii.
 
 ### Logo
-Logo je zatím textové (žlutý blesk + „Elektroinstalace JD“). Finální logo vložte jako SVG do `.logo`
-v hlavičce a patičce a nahraďte i `favicon.svg`, `apple-touch-icon.png` a `assets/img/icon-*.png`.
+Podle návrhu „12 Jeden tah · Odznak“ (zdroj v `design/logo/`, na web se nepublikuje). Soubory v `images/`:
+
+| Soubor | Použití |
+|---|---|
+| `logo.svg` | znak ve žlutém kruhu (profilovka, nálepka, razítko) |
+| `logo-text.svg` | znak + „Elektroinstalace JD“, grafitový text – na světlé pozadí |
+| `logo-text-dark.svg` | znak + „Elektroinstalace JD“, bílý text – na tmavé pozadí (hlavička a patička webu) |
+| `logo-dark.svg` | grafitový kruh, bílý znak, žlutá tečka (Instagram – tmavá, na žluté) |
+| `logo-cerna.svg`, `logo-bila.svg` | jednobarevné verze (černá / bílá) |
+
+Text v logu je převedený na křivky (písmo Archivo 800), takže logo nepotřebuje žádný font.
+V 16 px je znak z návrhu příliš tenký, proto `favicon.svg` a `favicon-16.png` mají znak o 20 % větší
+a s tučnějším tahem; `favicon-32.png`, `apple-touch-icon.png` a `assets/img/icon-*.png` jsou přesně podle návrhu.
 
 ---
 
@@ -210,11 +223,10 @@ Názvy, adresa a telefon (NAP) musí být **všude stejné**: web, Google, Firmy
 - Doba uchování poptávek a datum účinnosti v zásadách ochrany osobních údajů
 
 **Grafika**
-- Finální logo (SVG) + favicon
 - Fotka Jaroslava při práci (hero), portrét (O mně)
 - 6+ fotek realizací, 1 dvojice před/po
 - Obrázek mapy působnosti
-- OG obrázek 1200 × 630 (náhled při sdílení)
+- (volitelně) OG obrázek s fotkou místo současného s logem
 
 **Technické**
 - URL Apps Scriptu do `form.js` a `action` formuláře

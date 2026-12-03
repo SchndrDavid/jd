@@ -15,7 +15,7 @@
 /* ---------- Nastavení vzhledu ---------- */
 var FX = {
   CELL: 40,                 // velikost čtverečku (stejná jako CSS mřížka v .hero)
-  ACCENT: '255, 194, 26',   // barva jisker (RGB akcentu --c-accent)
+  ACCENT: '242, 178, 0',    // barva jisker (RGB akcentu --c-accent #F2B200)
   TRAIL_CELLS: 6,           // délka stopy v počtu políček
   SPEED_MIN: 70,            // rychlost v px/s
   SPEED_MAX: 170,

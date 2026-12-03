@@ -9,7 +9,7 @@
   <title>Elektrikář [MĚSTO] a okolí – elektroinstalace, revize a opravy | Elektroinstalace JD</title>
   <meta name="description" content="Elektrikář [MĚSTO] a okolí. Elektroinstalace novostaveb a rekonstrukcí, výměna rozvaděčů, opravy poruch. Cena předem, poctivá práce, úklid po sobě. Zavolejte nebo pošlete poptávku.">
   <link rel="canonical" href="https://jdelectro.cz/">
-  <meta name="theme-color" content="#1c2127">
+  <meta name="theme-color" content="#23262b">
   <meta name="format-detection" content="telephone=no">
 
   <!-- Open Graph / sociální sítě -->
@@ -19,7 +19,7 @@
   <meta property="og:url" content="https://jdelectro.cz/">
   <meta property="og:title" content="Elektrikář [MĚSTO] a okolí | Elektroinstalace JD">
   <meta property="og:description" content="Elektroinstalace, revize a opravy. Cena předem, poctivá práce, úklid po sobě.">
-  <!-- TODO: nahradit og-image.jpg finální grafikou 1200×630 (ideálně s fotkou Jaroslava) -->
+  <!-- og-image.jpg: 1200×630 s logem (lze později vyměnit za grafiku s fotkou) -->
   <meta property="og:image" content="https://jdelectro.cz/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -29,6 +29,8 @@
   <meta name="twitter:description" content="Elektroinstalace, revize a opravy. Cena předem, poctivá práce, úklid po sobě.">
   <meta name="twitter:image" content="https://jdelectro.cz/assets/img/og-image.jpg">
 
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
@@ -103,7 +105,6 @@
 
   <!-- Sada ikon (inline SVG sprite). Jednotný styl: 24×24, tah 2 px, zaoblené konce. -->
   <svg xmlns="http://www.w3.org/2000/svg" hidden>
-    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5Z"/><path d="M9 10h.01M12.5 10h.01M16 10h.01"/></symbol>
@@ -140,11 +141,7 @@
   <!-- ==================== HLAVIČKA ==================== -->
   <header class="site-header on-dark">
     <div class="container site-header__inner">
-      <!-- TODO: nahradit textové logo finálním logem (SVG), až bude -->
-      <a class="logo" href="/" aria-label="Elektroinstalace JD – úvod">
-        <span class="logo__mark" aria-hidden="true"><svg class="icon icon--fill"><use href="#i-bolt"/></svg></span>
-        <span class="logo__text">Elektroinstalace <span>JD</span></span>
-      </a>
+      <a class="logo" href="/" aria-label="Elektroinstalace JD – úvod"><img class="logo__img" src="/images/logo-text-dark.svg" width="360" height="72" alt=""></a>
 
       <nav class="site-nav" id="menu" aria-label="Hlavní menu">
         <ul class="site-nav__list">
@@ -716,10 +713,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a class="logo" href="/" aria-label="Elektroinstalace JD – úvod">
-            <span class="logo__mark" aria-hidden="true"><svg class="icon icon--fill"><use href="#i-bolt"/></svg></span>
-            <span class="logo__text">Elektroinstalace <span>JD</span></span>
-          </a>
+          <a class="logo" href="/" aria-label="Elektroinstalace JD – úvod"><img class="logo__img" src="/images/logo-text-dark.svg" width="360" height="72" alt=""></a>
           <p>Elektrikář [MĚSTO] a&nbsp;okolí. Elektroinstalace, revize a&nbsp;opravy.</p>
           <!-- TODO: IČO, sídlo, odborná způsobilost -->
           <address>Jaroslav Drahokoupil<br>IČO: [IČO]<br>[Sídlo: ulice, PSČ, obec]</address>
